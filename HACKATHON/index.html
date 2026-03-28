@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CRAFTD — AI-Powered Custom Marketplace</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- PARTICLE BACKGROUND -->
+    <div id="particle-bg"></div>
+
+    <div class="modal-overlay" id="modal-login">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('modal-login')">✕</button>
+
+            <!-- Login Panel -->
+            <div id="login-panel">
+                <div class="modal-logo">✦ CRAFTD</div>
+                <div class="modal-title">Welcome back</div>
+                <div class="modal-sub">Sign in to your CRAFTD account</div>
+                <button class="btn-oauth" onclick="showToast('Google sign-in coming soon!')">
+                    <svg width="18" height="18" viewBox="0 0 24 24">
+                        <path fill="#EA4335"
+                            d="M5.266 9.765A7.077 7.077 0 0 1 12 4.909c1.69 0 3.218.6 4.418 1.582L19.91 3C17.782 1.145 15.055 0 12 0 7.27 0 3.198 2.698 1.24 6.65l4.026 3.115z" />
+                        <path fill="#34A853"
+                            d="M16.04 18.013c-1.09.703-2.474 1.078-4.04 1.078a7.077 7.077 0 0 1-6.723-4.823l-4.04 3.067A11.965 11.965 0 0 0 12 24c2.933 0 5.735-1.043 7.834-3l-3.793-2.987z" />
+                        <path fill="#4A90E2"
+                            d="M19.834 21c2.195-2.048 3.62-5.096 3.62-9 0-.71-.109-1.473-.272-2.182H12v4.637h6.436c-.317 1.559-1.17 2.766-2.395 3.558L19.834 21z" />
+                        <path fill="#FBBC05"
+                            d="M5.277 14.268A7.12 7.12 0 0 1 4.909 12c0-.782.125-1.533.357-2.235L1.24 6.65A11.934 11.934 0 0 0 0 12c0 1.92.445 3.73 1.237 5.335l4.04-3.067z" />
+                    </svg>
+                    Continue with Google
+                </button>
+                <button class="btn-oauth" onclick="showToast('Apple sign-in coming soon!')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="white">
+                        <path
+                            d="M16.462 0c.273 2.297-2.116 4.456-4.232 4.23C11.98 1.974 14.395-.058 16.462 0zm4.64 8.463c-2.042.988-3.37 2.8-3.16 5.4.212 2.716 2.084 4.43 4.058 4.93-.566 1.763-1.378 3.37-2.48 4.736-1.68 2.096-3.48 3.47-5.554 3.47-1.512 0-2.5-.644-3.8-.644-1.357 0-2.604.66-3.8.66C3.937 27.015 0 22.14 0 15.886 0 10.8 2.918 7.45 6.43 7.45c1.697 0 2.97.736 3.996.736.87 0 2.3-.83 3.984-.83.998 0 3.59.384 4.692 2.107z" />
+                    </svg>
+                    Continue with Apple
+                </button>
+                <div class="modal-divider">or continue with email</div>
+                <div class="form-group">
+                    <label class="form-label">Email address</label>
+                    <input class="form-input" type="email" id="login-email" placeholder="you@example.com" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input class="form-input" type="password" id="login-password" placeholder="••••••••" />
+                </div>
+                <div class="forgot-link"><a onclick="showToast('Password reset link sent to your email!')">Forgot
+                        password?</a></div>
+                <button class="btn-modal-primary" onclick="handleLogin()">Sign In →</button>
+                <div class="modal-switch">Don't have an account? <a onclick="showPanel('signup-panel')">Sign up free
+                        →</a></div>
+            </div>
+
+            <!-- Signup Panel -->
+            <div id="signup-panel" style="display:none;">
+                <div class="modal-logo">✦ CRAFTD</div>
+                <div class="modal-title">Create your account</div>
+                <div class="modal-sub">Join thousands designing with AI</div>
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input class="form-input" type="text" placeholder="Alex Johnson" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email address</label>
+                    <input class="form-input" type="email" placeholder="you@example.com" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input class="form-input" type="password" placeholder="Min. 8 characters" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Confirm Password</label>
+                    <input class="form-input" type="password" placeholder="Repeat your password" />
+                </div>
+                <button class="btn-modal-primary" onclick="handleSignup()">Create Account →</button>
+                <div class="modal-switch">Already have an account? <a onclick="showPanel('login-panel')">Sign in →</a>
+                </div>
+            </div>
+
+            <!-- Retailer Signup Panel -->
+            <div id="retailer-signup-panel" style="display:none;">
+                <div class="modal-logo">✦ CRAFTD</div>
+                <div class="modal-title">Join as Retailer</div>
+                <div class="modal-sub">Start receiving AI-designed product orders from customers worldwide</div>
+                <div class="form-group">
+                    <label class="form-label">Business Name</label>
+                    <input class="form-input" type="text" placeholder="e.g. CraftHive Studios" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Business Email</label>
+                    <input class="form-input" type="email" placeholder="business@company.com" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Country / Region</label>
+                    <input class="form-input" type="text" placeholder="e.g. India, USA, Germany" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Production Specialization</label>
+                    <input class="form-input" type="text" placeholder="e.g. Footwear, Luxury Goods, Tech Accessories" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Monthly Capacity (units)</label>
+                    <input class="form-input" type="text" placeholder="e.g. 500–2000 units/month" />
+                </div>
+                <button class="btn-modal-primary" onclick="handleRetailerSignup()">Submit Application →</button>
+                <div class="modal-switch">Looking to buy? <a onclick="showPanel('signup-panel')">Create a customer
+                        account →</a></div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal-overlay" id="modal-demo">
+        <div class="modal demo-modal">
+            <button class="modal-close" onclick="closeModal('modal-demo')">✕</button>
+
+            <!-- Step Progress Bar -->
+            <div class="demo-progress-bar">
+                <div class="demo-progress-fill" id="demo-progress-fill"></div>
+            </div>
+
+            <!-- Slides -->
+            <div class="demo-slides-wrap">
+                <div class="demo-slides" id="demo-slides">
+
+                    <!-- Slide 0: Welcome -->
+                    <div class="demo-slide active" data-slide="0">
+                        <div class="demo-slide-visual welcome-visual">
+                            <div class="welcome-logo">✦</div>
+                            <div class="welcome-rings">
+                                <div class="ring r1"></div>
+                                <div class="ring r2"></div>
+                                <div class="ring r3"></div>
+                            </div>
+                        </div>
+                        <div class="demo-slide-content">
+                            <div class="demo-slide-badge">INTRODUCING CRAFTD</div>
+                            <h2 class="demo-slide-title">The Future of Custom Products is Here</h2>
+                            <p class="demo-slide-desc">CRAFTD is an AI-powered marketplace where you describe a mood,
+                                and our AI agent — ARIA — designs a unique product spec and sends it to real
+                                manufacturers who compete to build it for you.</p>
+                            <div class="demo-slide-stats">
+                                <div class="demo-stat">
+                                    <div class="demo-stat-num">2,400+</div>
+                                    <div class="demo-stat-label">Products Created</div>
+                                </div>
+                                <div class="demo-stat">
+                                    <div class="demo-stat-num">180+</div>
+                                    <div class="demo-stat-label">Verified Retailers</div>
+                                </div>
+                                <div class="demo-stat">
+                                    <div class="demo-stat-num">98%</div>
+                                    <div class="demo-stat-label">Fulfillment Rate</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 1: Pick a Product -->
+                    <div class="demo-slide" data-slide="1">
+                        <div class="demo-slide-visual products-visual">
+                            <div class="demo-product-grid">
+                                <div class="demo-prod-card active-prod">👟<span>Sneakers</span></div>
+                                <div class="demo-prod-card">👜<span>Bags</span></div>
+                                <div class="demo-prod-card">⌚<span>Watch</span></div>
+                                <div class="demo-prod-card">🧥<span>Hoodie</span></div>
+                                <div class="demo-prod-card">🎒<span>Backpack</span></div>
+                                <div class="demo-prod-card">☕<span>Mug</span></div>
+                            </div>
+                        </div>
+                        <div class="demo-slide-content">
+                            <div class="demo-slide-badge">STEP 01</div>
+                            <h2 class="demo-slide-title">Pick a Product Category</h2>
+                            <p class="demo-slide-desc">Browse our curated catalog of 9+ customizable product types —
+                                from streetwear sneakers and luxury watches to everyday lifestyle goods. Every item is
+                                manufacturable by our retailer network.</p>
+                            <div class="demo-tip">💡 <strong>Tip:</strong> Click any product card on the home screen to
+                                instantly open the customization studio for that item.</div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2: Choose Mood -->
+                    <div class="demo-slide" data-slide="2">
+                        <div class="demo-slide-visual mood-visual">
+                            <div class="demo-mood-grid">
+                                <div class="demo-mood-chip active-mood" style="--mc:#FF6B35">⚡ Energetic</div>
+                                <div class="demo-mood-chip" style="--mc:#4A9EBB">🌊 Calm</div>
+                                <div class="demo-mood-chip" style="--mc:#E63946">🔥 Bold</div>
+                                <div class="demo-mood-chip" style="--mc:#8B8B8B">◽ Minimal</div>
+                                <div class="demo-mood-chip" style="--mc:#F4D03F">🎨 Playful</div>
+                                <div class="demo-mood-chip" style="--mc:#C9A84C">✨ Luxurious</div>
+                                <div class="demo-mood-chip" style="--mc:#2D6A4F">🌿 Nature</div>
+                                <div class="demo-mood-chip" style="--mc:#2C2C2C">🖤 Dark & Edgy</div>
+                            </div>
+                        </div>
+                        <div class="demo-slide-content">
+                            <div class="demo-slide-badge">STEP 02</div>
+                            <h2 class="demo-slide-title">Choose Your Mood</h2>
+                            <p class="demo-slide-desc">Don't think about design specs — think about how you
+                                <em>feel</em>. Pick an emotional state from 8 distinct moods. ARIA uses your mood as the
+                                creative foundation for everything that follows.
+                            </p>
+                            <div class="demo-tip">💡 <strong>Tip:</strong> You can also type a free-form description in
+                                the text box — "rainy night in Tokyo" or "summer festival at golden hour" — to give ARIA
+                                extra context.</div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3: ARIA Generates -->
+                    <div class="demo-slide" data-slide="3">
+                        <div class="demo-slide-visual aria-visual">
+                            <div class="aria-demo-avatar">✦</div>
+                            <div class="aria-demo-lines">
+                                <div class="aria-line" style="--d:0s">Analysing mood: Energetic ⚡</div>
+                                <div class="aria-line" style="--d:.4s">Generating colour palette...</div>
+                                <div class="aria-line" style="--d:.8s">Selecting material: Recycled polyester...</div>
+                                <div class="aria-line" style="--d:1.2s">Naming concept: <strong>Velocity Rush</strong>
+                                </div>
+                                <div class="aria-line" style="--d:1.6s">✦ Concept ready!</div>
+                            </div>
+                        </div>
+                        <div class="demo-slide-content">
+                            <div class="demo-slide-badge">STEP 03</div>
+                            <h2 class="demo-slide-title">ARIA Designs Your Product</h2>
+                            <p class="demo-slide-desc">Our AI agent generates a complete product concept in seconds — a
+                                unique name, tagline, colour palette, material recommendation, and 4 key design features
+                                — all matched to your mood.</p>
+                            <div class="demo-tip">💡 <strong>Tip:</strong> Chat with ARIA after generation to tweak
+                                anything. Ask her to "change the colour to midnight blue" or "make it more minimal" and
+                                she'll refine the spec live.</div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 4: Fine-Tune -->
+                    <div class="demo-slide" data-slide="4">
+                        <div class="demo-slide-visual finetune-visual">
+                            <div class="ft-demo-card">
+                                <div class="ft-row"><span class="ft-label">NAME</span><span class="ft-val">Velocity
+                                        Rush</span></div>
+                                <div class="ft-row"><span class="ft-label">MATERIAL</span><span class="ft-val">Recycled
+                                        polyester blend</span></div>
+                                <div class="ft-row"><span class="ft-label">COLOURS</span>
+                                    <span class="ft-colors">
+                                        <span class="ft-dot" style="background:#FF6B35"></span>
+                                        <span class="ft-dot" style="background:#FFD700"></span>
+                                        <span class="ft-dot" style="background:#1A1A2E"></span>
+                                    </span>
+                                </div>
+                                <div class="ft-row"><span class="ft-label">FEATURE 01</span><span
+                                        class="ft-val">High-contrast graphic print</span></div>
+                                <div class="ft-row"><span class="ft-label">FEATURE 02</span><span
+                                        class="ft-val">Moisture-wicking fabric</span></div>
+                            </div>
+                        </div>
+                        <div class="demo-slide-content">
+                            <div class="demo-slide-badge">STEP 04</div>
+                            <h2 class="demo-slide-title">Fine-Tune Every Detail</h2>
+                            <p class="demo-slide-desc">Every generated field is editable. Change the product name, pick
+                                custom colours with a live colour picker, update the material, and edit each key
+                                feature. What you see is what gets sent to retailers.</p>
+                            <div class="demo-tip">💡 <strong>Tip:</strong> The live preview on the right updates in
+                                real-time as you change colours, so you always see the exact mood and palette before
+                                submitting.</div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 5: Send to Retailers -->
+                    <div class="demo-slide" data-slide="5">
+                        <div class="demo-slide-visual retailers-visual">
+                            <div class="ret-demo-list">
+                                <div class="ret-demo-row"><span class="ret-demo-av">🏭</span><span
+                                        class="ret-demo-name">CraftHive</span><span class="ret-demo-badge accepted">Can
+                                        Produce ✓</span></div>
+                                <div class="ret-demo-row"><span class="ret-demo-av">💎</span><span
+                                        class="ret-demo-name">LuxeMake</span><span class="ret-demo-badge accepted">Can
+                                        Produce ✓</span></div>
+                                <div class="ret-demo-row"><span class="ret-demo-av">🔨</span><span
+                                        class="ret-demo-name">UrbanForge</span><span
+                                        class="ret-demo-badge modified">Proposing Mod ✏️</span></div>
+                                <div class="ret-demo-row"><span class="ret-demo-av">⚙️</span><span
+                                        class="ret-demo-name">TechCraft</span><span class="ret-demo-badge accepted">Can
+                                        Produce ✓</span></div>
+                                <div class="ret-demo-row"><span class="ret-demo-av">🌱</span><span
+                                        class="ret-demo-name">NaturaMake</span><span
+                                        class="ret-demo-badge declined">Cannot Fulfill</span></div>
+                            </div>
+                        </div>
+                        <div class="demo-slide-content">
+                            <div class="demo-slide-badge">STEP 05</div>
+                            <h2 class="demo-slide-title">Retailers Evaluate & Bid</h2>
+                            <p class="demo-slide-desc">Your product spec is sent instantly to our network of 5+ verified
+                                manufacturers. Each evaluates whether they can fulfill your design. Some accept as-is,
+                                some propose modifications, and some may decline.</p>
+                            <div class="demo-tip">💡 <strong>Tip:</strong> Retailers who propose modifications include
+                                their reasoning — like a better material substitute or a slight colour adjustment for
+                                print consistency.</div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 6: You Receive -->
+                    <div class="demo-slide" data-slide="6">
+                        <div class="demo-slide-visual delivery-visual">
+                            <div class="delivery-icon">📦</div>
+                            <div class="delivery-trail">
+                                <div class="trail-step done">🎨 Designed</div>
+                                <div class="trail-arrow">→</div>
+                                <div class="trail-step done">🏭 Produced</div>
+                                <div class="trail-arrow">→</div>
+                                <div class="trail-step active">🚚 En Route</div>
+                                <div class="trail-arrow">→</div>
+                                <div class="trail-step">🏠 Delivered</div>
+                            </div>
+                        </div>
+                        <div class="demo-slide-content">
+                            <div class="demo-slide-badge">STEP 06 — THE FINISH</div>
+                            <h2 class="demo-slide-title">Your One-of-a-Kind Product Arrives</h2>
+                            <p class="demo-slide-desc">Once you confirm a retailer, they begin production. You receive
+                                regular timeline updates through My Orders. Your unique, AI-designed product — built
+                                from your mood — arrives at your door.</p>
+                            <div class="demo-tip">🎉 <strong>That's CRAFTD.</strong> From mood to doorstep in one
+                                seamless experience. Click <strong>Start Creating</strong> below to try it yourself!
+                            </div>
+                        </div>
+                    </div>
+
+                </div><!-- /demo-slides -->
+            </div><!-- /demo-slides-wrap -->
+
+            <!-- Controls -->
+            <div class="demo-controls">
+                <div class="demo-dots" id="demo-dots">
+                    <span class="demo-dot active" onclick="goToSlide(0)"></span>
+                    <span class="demo-dot" onclick="goToSlide(1)"></span>
+                    <span class="demo-dot" onclick="goToSlide(2)"></span>
+                    <span class="demo-dot" onclick="goToSlide(3)"></span>
+                    <span class="demo-dot" onclick="goToSlide(4)"></span>
+                    <span class="demo-dot" onclick="goToSlide(5)"></span>
+                    <span class="demo-dot" onclick="goToSlide(6)"></span>
+                </div>
+                <div class="demo-nav-btns">
+                    <button class="demo-nav-btn" id="demo-prev" onclick="prevSlide()">← Prev</button>
+                    <button class="demo-nav-btn primary" id="demo-next" onclick="nextSlide()">Next →</button>
+                </div>
+            </div>
+
+        </div><!-- /modal -->
+    </div><!-- /modal-overlay -->
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <div id="page-home" class="page active">
+
+        <nav class="navbar">
+            <div class="nav-inner">
+                <div class="nav-logo" id="nav-logo" onclick="goToHome()" title="Back to Home">
+                    <div class="logo-icon">✦</div>
+                    <span class="logo-text">CRAFTD</span>
+                </div>
+                <div class="nav-links">
+                    <div class="nav-btn active" id="nav-home" onclick="showSection('home')">Home</div>
+                    <div class="nav-btn" id="nav-products" onclick="showSection('products')">Products</div>
+                    <div class="nav-btn" id="nav-how" onclick="showSection('how-it-works')">How It Works</div>
+                    <div class="nav-btn" id="nav-orders" onclick="showSection('my-orders')">My Orders</div>
+                    <div class="nav-btn" id="nav-retailers" onclick="showSection('retailers')">Retailers</div>
+                </div>
+                <div class="nav-right">
+                    <div class="btn-signin" onclick="openLogin()">Sign In</div>
+                    <div class="btn-signup" onclick="openSignup()">Get Started</div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- ── SECTION: HOME ── -->
+        <div id="section-home">
+            <div class="container">
+                <div class="hero">
+                    <div class="hero-badge">✦ AI-POWERED CUSTOMIZATION</div>
+                    <h1 class="hero-title">
+                        Create Products<br />
+                        <span class="hero-gradient-text">Born from Your Mood</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Tell our AI how you feel. It designs the perfect product.<br />
+                        Retailers worldwide compete to bring it to life.
+                    </p>
+                    <div class="hero-actions">
+                        <div class="btn-primary" onclick="showSection('products')">Start Creating ↓</div>
+                        <div class="btn-secondary" onclick="openDemoModal()">
+                            <span class="play-icon">▶</span> Watch Demo
+                        </div>
+                    </div>
+                </div>
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <div class="stat-num">2,400+</div>
+                        <div class="stat-label">PRODUCTS CREATED</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-num">180+</div>
+                        <div class="stat-label">ACTIVE RETAILERS</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-num">98%</div>
+                        <div class="stat-label">FULFILLMENT RATE</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── SECTION: PRODUCTS ── -->
+        <div id="section-products" style="display:none;">
+            <div class="container section-page">
+                <div class="section-heading">
+                    <h2>What will you create?</h2>
+                    <p class="section-sub">SELECT A PRODUCT TO BEGIN YOUR JOURNEY</p>
+                </div>
+                <div class="product-grid" id="product-grid"></div>
+            </div>
+        </div>
+
+        <!-- ── SECTION: HOW IT WORKS ── -->
+        <div id="section-how-it-works" style="display:none;">
+            <div class="container section-page">
+                <div class="section-heading">
+                    <h2>How CRAFTD Works</h2>
+                    <p class="section-sub">FROM MOOD TO DOORSTEP IN SIX STEPS</p>
+                </div>
+                <div class="hiw-grid">
+                    <div class="hiw-step">
+                        <div class="hiw-num">01</div>
+                        <div class="hiw-icon">🎯</div>
+                        <div class="hiw-name">Choose Your Product</div>
+                        <div class="hiw-desc">Browse 9+ customizable product categories — sneakers, watches, bags,
+                            apparel, and more.</div>
+                    </div>
+                    <div class="hiw-step">
+                        <div class="hiw-num">02</div>
+                        <div class="hiw-icon">🧠</div>
+                        <div class="hiw-name">Share Your Mood</div>
+                        <div class="hiw-desc">Pick an emotion — energetic, calm, bold, luxurious — and optionally
+                            describe your vision in words.</div>
+                    </div>
+                    <div class="hiw-step">
+                        <div class="hiw-num">03</div>
+                        <div class="hiw-icon">✦</div>
+                        <div class="hiw-name">ARIA Designs It</div>
+                        <div class="hiw-desc">Our AI creates a full product concept: name, tagline, colours, material,
+                            and 4 key features — in seconds.</div>
+                    </div>
+                    <div class="hiw-step">
+                        <div class="hiw-num">04</div>
+                        <div class="hiw-icon">✏️</div>
+                        <div class="hiw-name">Refine & Fine-Tune</div>
+                        <div class="hiw-desc">Edit every detail. Chat with ARIA to tweak colours, swap materials, or
+                            adjust features until it feels exactly right.</div>
+                    </div>
+                    <div class="hiw-step">
+                        <div class="hiw-num">05</div>
+                        <div class="hiw-icon">🚀</div>
+                        <div class="hiw-name">Retailers Bid</div>
+                        <div class="hiw-desc">Your spec is sent to 5 verified manufacturers. They evaluate and respond —
+                            accepting, modifying, or declining.</div>
+                    </div>
+                    <div class="hiw-step">
+                        <div class="hiw-num">06</div>
+                        <div class="hiw-icon">📦</div>
+                        <div class="hiw-name">Delivered to You</div>
+                        <div class="hiw-desc">Confirm your chosen retailer, track production in My Orders, and receive
+                            your one-of-a-kind product.</div>
+                    </div>
+                </div>
+                <div style="text-align:center;margin-top:48px;">
+                    <div class="btn-primary"
+                        style="display:inline-block;padding:16px 36px;border-radius:12px;cursor:pointer;"
+                        onclick="showSection('products')">Start Creating Now →</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── SECTION: MY ORDERS ── -->
+        <div id="section-my-orders" style="display:none;">
+            <div class="container section-page">
+                <div class="section-heading">
+                    <h2>My Orders</h2>
+                    <p class="section-sub">TRACK YOUR CUSTOM CREATIONS</p>
+                </div>
+                <div id="orders-container"></div>
+            </div>
+        </div>
+
+        <!-- ── SECTION: RETAILERS ── -->
+        <div id="section-retailers" style="display:none;">
+            <div class="container section-page">
+                <div class="section-heading">
+                    <h2>Our Retailer Network</h2>
+                    <p class="section-sub">VERIFIED MANUFACTURERS — REAL PEOPLE, REAL CRAFTSMANSHIP</p>
+                </div>
+                <div class="retailer-network-intro">
+                    <p>Every manufacturer on CRAFTD has been individually vetted for quality, reliability, and
+                        production capacity. They're not factories — they're craftspeople who take pride in every order.
+                    </p>
+                    <button class="btn-secondary" style="margin-top:16px;" onclick="openRetailerSignup()">✦ Join as a
+                        Retailer</button>
+                </div>
+                <div class="retailers-full-grid" id="retailers-full-grid"></div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2025 <span>CRAFTD</span> · AI-Powered Custom Marketplace · Made with ✦</p>
+        </div>
+    </div><!-- /page-home -->
+
+    <div id="page-customize" class="page">
+        <div class="topbar">
+            <div class="topbar-inner">
+                <div class="topbar-logo-home" onclick="goToHome()" title="Back to Home">
+                    <div class="logo-icon-sm">✦</div>
+                    <span class="logo-text-sm">CRAFTD</span>
+                </div>
+                <div class="topbar-divider"></div>
+                <span class="topbar-label">Design Studio</span>
+                <div class="step-dots" id="step-dots">
+                    <div class="dot active"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+                <span class="back-btn" onclick="goToHome()">← Exit</span>
+            </div>
+        </div>
+        <div class="container customize-layout">
+
+            <!-- Left Panel -->
+            <div class="customize-left">
+                <div class="card product-header-card">
+                    <div class="prod-header-row">
+                        <div class="prod-emoji" id="cust-product-emoji">👟</div>
+                        <div>
+                            <div class="cat-label" id="cust-product-cat">FOOTWEAR</div>
+                            <div class="prod-title-lg" id="cust-product-name">Custom Sneakers</div>
+                            <div class="prod-sub">Designed by your mood, crafted by experts</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="step-label">STEP 01 · YOUR MOOD</div>
+                    <div class="step-title">How are you feeling?</div>
+                    <div class="mood-grid" id="mood-grid"></div>
+                </div>
+                <div class="card">
+                    <div class="step-label">STEP 02 · DESCRIBE YOUR VISION</div>
+                    <div class="step-title">Tell ARIA anything...</div>
+                    <textarea id="user-desc" class="textarea" rows="4"
+                        placeholder="e.g. 'I want something that feels like a rainy Tokyo night — dark, moody, with tiny gold accents...'"></textarea>
+                    <button class="btn-generate" id="btn-generate" onclick="generateConcept()">✦ GENERATE
+                        CONCEPT</button>
+                </div>
+                <div class="card" id="fine-tune-card" style="display:none;">
+                    <div class="step-label">STEP 03 · FINE-TUNE YOUR DESIGN</div>
+                    <div class="form-field">
+                        <label class="field-label">PRODUCT NAME</label>
+                        <input class="field-input serif-input" id="ft-name" type="text" />
+                    </div>
+                    <div class="form-field">
+                        <label class="field-label">COLOR PALETTE</label>
+                        <div class="color-row" id="color-row"></div>
+                    </div>
+                    <div class="form-field">
+                        <label class="field-label">MATERIAL</label>
+                        <input class="field-input" id="ft-material" type="text" />
+                    </div>
+                    <div class="form-field">
+                        <label class="field-label">KEY FEATURES</label>
+                        <div id="features-list" class="features-list"></div>
+                    </div>
+                    <button class="btn-retailers" onclick="sendToRetailers()">🚀 SEND TO RETAILERS</button>
+                </div>
+            </div>
+
+            <!-- Right Panel -->
+            <div class="customize-right">
+                <div class="card preview-card">
+                    <div class="step-label">LIVE PREVIEW</div>
+                    <div class="preview-visual" id="preview-visual">
+                        <div class="preview-emoji" id="preview-emoji">👟</div>
+                    </div>
+                    <div id="preview-details" class="preview-details" style="display:none;">
+                        <div class="preview-name" id="preview-name">—</div>
+                        <div class="preview-tagline" id="preview-tagline">—</div>
+                        <div class="preview-colors" id="preview-colors"></div>
+                    </div>
+                    <div class="preview-placeholder" id="preview-placeholder">Select a mood &amp; generate →</div>
+                </div>
+                <div class="card chat-card" id="chat-card">
+                    <div class="chat-header">
+                        <div class="aria-avatar">✦</div>
+                        <div>
+                            <div class="aria-name">ARIA</div>
+                            <div class="aria-status">AI Design Agent · Online</div>
+                        </div>
+                    </div>
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="chat-empty" id="chat-empty">
+                            <div style="font-size:28px;margin-bottom:8px;">✦</div>
+                            <div>Generate a concept first,<br />then chat with ARIA</div>
+                        </div>
+                    </div>
+                    <div class="chat-input-row">
+                        <input class="chat-input" id="chat-input" type="text" placeholder="Generate a concept first..."
+                            disabled onkeydown="if(event.key==='Enter') sendChat()" />
+                        <button class="chat-send" id="chat-send" onclick="sendChat()" disabled>→</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div><!-- /page-customize -->
+
+
+    <div id="page-result" class="page">
+        <div class="topbar">
+            <div class="topbar-inner">
+                <div class="topbar-logo-home" onclick="goToHome()" title="Back to Home">
+                    <div class="logo-icon-sm">✦</div>
+                    <span class="logo-text-sm">CRAFTD</span>
+                </div>
+                <div class="topbar-divider"></div>
+                <span class="topbar-label">Order Submitted</span>
+                <span class="back-btn" onclick="goToHome()">← New Design</span>
+            </div>
+        </div>
+        <div class="container result-container">
+            <div class="result-hero">
+                <div class="result-emoji" id="result-emoji">👟</div>
+                <div class="result-badge">🚀 ORDER SUBMITTED TO RETAILERS</div>
+                <h1 class="result-title" id="result-name">—</h1>
+                <p class="result-tagline" id="result-tagline">—</p>
+            </div>
+            <div class="result-grid">
+                <div>
+                    <div class="card spec-card">
+                        <div class="step-label">YOUR PRODUCT SPEC</div>
+                        <div class="spec-list" id="spec-list"></div>
+                        <div class="features-spec" id="features-spec"></div>
+                    </div>
+                    <div class="card timeline-card">
+                        <div class="step-label">ESTIMATED TIMELINE</div>
+                        <div class="timeline-list">
+                            <div class="timeline-item tl-done"><span>✅</span>
+                                <div>
+                                    <div class="tl-stage">Design Complete</div>
+                                    <div class="tl-time">Done</div>
+                                </div>
+                            </div>
+                            <div class="timeline-item tl-active"><span>⏳</span>
+                                <div>
+                                    <div class="tl-stage">Retailer Evaluation</div>
+                                    <div class="tl-time">24–48 hrs</div>
+                                </div>
+                            </div>
+                            <div class="timeline-item"><span>📋</span>
+                                <div>
+                                    <div class="tl-stage">Confirmation & Quote</div>
+                                    <div class="tl-time">2–3 days</div>
+                                </div>
+                            </div>
+                            <div class="timeline-item"><span>🏭</span>
+                                <div>
+                                    <div class="tl-stage">Production</div>
+                                    <div class="tl-time">7–14 days</div>
+                                </div>
+                            </div>
+                            <div class="timeline-item"><span>🚚</span>
+                                <div>
+                                    <div class="tl-stage">Delivery</div>
+                                    <div class="tl-time">3–5 days</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <span class="retailer-count-label" id="retailer-label">RETAILER RESPONSES (0/5 responded)</span>
+                    <div id="retailer-cards"></div>
+                </div>
+            </div>
+            <div style="text-align:center;margin-top:50px;">
+                <button class="btn-retailers" onclick="goToHome()">✦ CREATE ANOTHER DESIGN</button>
+            </div>
+        </div>
+    </div><!-- /page-result -->
+
+    <script src="script.js"></script>
+</body>
+
+</html>
